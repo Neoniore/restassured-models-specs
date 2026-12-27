@@ -1,10 +1,9 @@
 package tests;
 
-import models.RegistrationRequestModel;
-import models.SuccessfulRegistrationResponseModel;
+import models.registration.RegistrationRequestModel;
+import models.registration.SuccessfulRegistrationResponseModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.DisplayNameGeneration;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;

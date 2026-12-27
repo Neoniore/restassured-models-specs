@@ -1,4 +1,4 @@
-package models;
+package models.registration;
 
 public record SuccessfulRegistrationResponseModel(
     String id,
