@@ -1,0 +1,32 @@
+plugins {
+    id("java")
+    id("io.qameta.allure") version '4.1.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation(
+            'org.junit.jupiter:junit-jupiter:6.1.0',
+            'io.rest-assured:rest-assured:7.0.0',
+            "io.rest-assured:json-schema-validator:7.0.0",
+            "io.rest-assured:json-path-gpath:7.0.0"
+    )
+    testRuntimeOnly(
+            "org.junit.platform:junit-platform-launcher"
+    )
+}
+
+tasks.withType(Test) {
+    useJUnitPlatform()
+    systemProperties(System.getProperties())
+
+    testLogging {
+        lifecycle {
+            events "started", "skipped", "failed", "standard_error", "standard_out"
+            exceptionFormat "short"
+        }
+    }
+}
