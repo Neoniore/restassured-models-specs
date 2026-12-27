@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import static io.restassured.RestAssured.given;
 import static io.restassured.http.ContentType.JSON;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class LoginTests extends TestBase {
     String username;
@@ -34,6 +35,14 @@ public class LoginTests extends TestBase {
                 .body(matchesJsonSchemaInClasspath("schemas/successful_login_response_schema.json"))
                 .extract()
                 .as(SuccessfulLoginResponseModel.class);
+
+        String expectedTokenPrefix = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoi";
+        String actualAccess = successfulLoginResponse.access();
+        String actualRefresh = successfulLoginResponse.refresh();
+
+        assertThat(actualAccess).startsWith(expectedTokenPrefix);
+        assertThat(actualRefresh).startsWith(expectedTokenPrefix);
+        assertThat(actualAccess).isNotEqualTo(actualRefresh);
     }
 
 }

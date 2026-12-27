@@ -12,7 +12,8 @@ dependencies {
             'org.junit.jupiter:junit-jupiter:6.1.0',
             'io.rest-assured:rest-assured:7.0.0',
             "io.rest-assured:json-schema-validator:7.0.0",
-            "io.rest-assured:json-path-gpath:7.0.0"
+            "io.rest-assured:json-path-gpath:7.0.0",
+            "org.assertj:assertj-core:3.27.7"
     )
     testRuntimeOnly(
             "org.junit.platform:junit-platform-launcher"
