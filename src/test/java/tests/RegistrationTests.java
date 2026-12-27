@@ -10,7 +10,8 @@ import java.util.UUID;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.http.ContentType.JSON;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class RegistrationTests extends TestBase {
     String username;
@@ -38,10 +39,11 @@ public class RegistrationTests extends TestBase {
                 .then()
                 .log().all()
                 .statusCode(201)
+                .body(matchesJsonSchemaInClasspath("schemas/successful_registration_response_schema.json"))
                 .extract()
                 .as(SuccessfulRegistrationResponseModel.class);
 
-        assertEquals(username, registrationResponse.username());
+        assertThat(username).isEqualTo(registrationResponse.username());
     }
 
 }
