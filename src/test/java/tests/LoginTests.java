@@ -69,11 +69,10 @@ public class LoginTests extends TestBase {
                 .extract()
                 .as(SuccessfulLoginResponseModel.class);
 
-        String actualAccess = successfulLoginResponse.access();
         String actualRefresh = successfulLoginResponse.refresh();
 
         LogoutRequestModel logoutRequestData = new LogoutRequestModel(actualRefresh);
-        Map successfulLogoutResponse = given()
+        Map<?,?> successfulLogoutResponse = given()
                 .log().headers()
                 .contentType(JSON)
                 .body(logoutRequestData)
