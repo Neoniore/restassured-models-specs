@@ -1,6 +1,7 @@
 package tests;
 
 import models.login.LoginRequestModel;
+import models.login.FailedLoginResponseModel;
 import models.login.LogoutRequestModel;
 import models.login.SuccessfulLoginResponseModel;
 import org.junit.jupiter.api.DisplayName;
@@ -19,7 +20,7 @@ public class LoginTests extends TestBase {
 
     @Test
     @DisplayName("Успешная авторизация с корректными кредами")
-    public void SuccessfulLogin() {
+    public void SuccessfulLoginTest() {
         username = "user_148a19a4-8311-416b-8321-1576be4af842";
         password = "pasword1234";
 
@@ -50,7 +51,7 @@ public class LoginTests extends TestBase {
 
     @Test
     @DisplayName("Успешный логаут")
-    public void SuccessfulLogout() {
+    public void SuccessfulLogoutTest() {
         username = "user_148a19a4-8311-416b-8321-1576be4af842";
         password = "pasword1234";
 
@@ -87,5 +88,30 @@ public class LoginTests extends TestBase {
                 .as(Map.class);
 
         assertThat(successfulLogoutResponse).isEmpty();
+    }
+
+    @Test
+    @DisplayName("Успешная авторизация с корректными кредами")
+    public void loginWithWrongCredsTest() {
+        username = "user_148a19a4-8311-416b-8321-1576be4af842";
+        password = "1";
+
+        LoginRequestModel loginRequestData = new LoginRequestModel(username, password);
+       FailedLoginResponseModel wrongCredsResponse = given()
+                .log().headers()
+                .contentType(JSON)
+                .body(loginRequestData)
+
+                .when()
+                .post("/api/v1/auth/token/")
+
+                .then()
+                .log().all()
+                .statusCode(401)
+                .body(matchesJsonSchemaInClasspath("schemas/failed_login_response_schema.json"))
+                .extract()
+                .as(FailedLoginResponseModel.class);
+
+        assertThat(wrongCredsResponse.detail()).isEqualTo("Invalid username or password.");
     }
 }
