@@ -16,7 +16,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class RegistrationTests extends TestBase {
     String username;
     String password;
-    String data;
 
     @BeforeEach
     public void prepareTestData() {

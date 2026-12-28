@@ -73,7 +73,7 @@ public class LoginTests extends TestBase {
         String actualRefresh = successfulLoginResponse.refresh();
 
         LogoutRequestModel logoutRequestData = new LogoutRequestModel(actualRefresh);
-        Map<?,?> successfulLogoutResponse = given()
+        Map<?, ?> successfulLogoutResponse = given()
                 .log().headers()
                 .contentType(JSON)
                 .body(logoutRequestData)
@@ -97,7 +97,7 @@ public class LoginTests extends TestBase {
         password = "1";
 
         LoginRequestModel loginRequestData = new LoginRequestModel(username, password);
-       FailedLoginResponseModel failedLoginResponse = given()
+        FailedLoginResponseModel failedLoginResponse = given()
                 .log().headers()
                 .contentType(JSON)
                 .body(loginRequestData)
