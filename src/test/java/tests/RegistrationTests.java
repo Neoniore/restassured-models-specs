@@ -43,7 +43,9 @@ public class RegistrationTests extends TestBase {
                 .extract()
                 .as(SuccessfulRegistrationResponseModel.class);
 
-        assertThat(username).isEqualTo(registrationResponse.username());
+        assertThat(registrationResponse.username()).isEqualTo(username);
+        assertThat(registrationResponse.firstName()).isEmpty();
+        assertThat(registrationResponse.lastName()).isEmpty();
+        assertThat(registrationResponse.email()).isEmpty();
     }
-
 }

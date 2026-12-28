@@ -91,13 +91,13 @@ public class LoginTests extends TestBase {
     }
 
     @Test
-    @DisplayName("Успешная авторизация с корректными кредами")
-    public void loginWithWrongCredsTest() {
+    @DisplayName("Авторизация с некорректным паролем")
+    public void loginWithWrongPasswordTest() {
         username = "user_148a19a4-8311-416b-8321-1576be4af842";
         password = "1";
 
         LoginRequestModel loginRequestData = new LoginRequestModel(username, password);
-       FailedLoginResponseModel wrongCredsResponse = given()
+       FailedLoginResponseModel failedLoginResponse = given()
                 .log().headers()
                 .contentType(JSON)
                 .body(loginRequestData)
@@ -112,6 +112,6 @@ public class LoginTests extends TestBase {
                 .extract()
                 .as(FailedLoginResponseModel.class);
 
-        assertThat(wrongCredsResponse.detail()).isEqualTo("Invalid username or password.");
+        assertThat(failedLoginResponse.detail()).isEqualTo("Invalid username or password.");
     }
 }
